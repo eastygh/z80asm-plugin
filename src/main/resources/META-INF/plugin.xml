@@ -1,0 +1,68 @@
+<idea-plugin>
+    <id>ru.easty.idea.plugin.z80.asm</id>
+    <name>Z80 Assembly Language Support</name>
+    <vendor>Easty</vendor>
+    <description><![CDATA[
+        Syntax highlighting support for Z80 Assembly language.
+        <ul>
+            <li>Syntax highlighting for Z80 instructions (LD, JP, CALL, RET, etc.)</li>
+            <li>Support for .asm and .z80 file extensions</li>
+            <li>Comments and labels highlighting</li>
+            <li>Go to definition for labels (Ctrl+Click)</li>
+            <li>Find usages for labels (Alt+F7)</li>
+            <li>Code completion (Ctrl+Space)</li>
+            <li>Code formatting with IDE settings</li>
+        </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType
+                name="Z80 Assembly"
+                implementationClass="ru.easty.idea.plugin.z80.asm.file.Z80FileType"
+                fieldName="INSTANCE"
+                language="Z80"
+                extensions="asm;z80;s"/>
+
+        <lang.parserDefinition
+                language="Z80"
+                implementationClass="ru.easty.idea.plugin.z80.asm.language.Z80ParserDefinition"/>
+
+        <lang.syntaxHighlighterFactory
+                language="Z80"
+                implementationClass="ru.easty.idea.plugin.z80.asm.highlighting.Z80SyntaxHighlighterFactory"/>
+
+        <colorSettingsPage
+                implementation="ru.easty.idea.plugin.z80.asm.highlighting.Z80ColorSettingsPage"/>
+
+        <lang.formatter
+                language="Z80"
+                implementationClass="ru.easty.idea.plugin.z80.asm.formatting.Z80FormattingModelBuilder"/>
+
+        <langCodeStyleSettingsProvider
+                implementation="ru.easty.idea.plugin.z80.asm.formatting.Z80LanguageCodeStyleSettingsProvider"/>
+
+        <lineIndentProvider
+                implementation="ru.easty.idea.plugin.z80.asm.formatting.Z80LineIndentProvider"/>
+
+        <lang.commenter
+                language="Z80"
+                implementationClass="ru.easty.idea.plugin.z80.asm.language.Z80Commenter"/>
+
+        <lang.braceMatcher
+                language="Z80"
+                implementationClass="ru.easty.idea.plugin.z80.asm.language.Z80BraceMatcher"/>
+
+        <lang.findUsagesProvider
+                language="Z80"
+                implementationClass="ru.easty.idea.plugin.z80.asm.psi.Z80FindUsagesProvider"/>
+
+        <usageTypeProvider
+                implementation="ru.easty.idea.plugin.z80.asm.psi.Z80UsageTypeProvider"/>
+
+        <completion.contributor
+                language="Z80"
+                implementationClass="ru.easty.idea.plugin.z80.asm.completion.Z80CompletionContributor"/>
+    </extensions>
+</idea-plugin>
